@@ -36,7 +36,7 @@
   --muted:           var(--muted-ink);
   --border:          var(--wood-100);
   --surface:         #ffffff;
-  --volta-green:     #84d61a;
+  --novus-green:     #84d61a;
 
   --font-headline: "Roboto", sans-serif;  /* same family as body; weight 700-900 gives blocky headings */
   --font-body:     "Roboto", sans-serif;
@@ -166,13 +166,13 @@ h1, h2, h3, h4, h5, h6 {
   z-index: 1;
 }
 
-.volta-credit-link {
+.novus-credit-link {
   color: #F6B78D;
   font-weight: 700;
   transition: opacity 0.2s ease;
 }
 
-.volta-credit-link:hover {
+.novus-credit-link:hover {
   opacity: 0.82;
   color: #F6B78D;
 }

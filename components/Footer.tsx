@@ -166,7 +166,7 @@ export default function Footer() {
                 href="https://www.novusnyc.org/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="volta-credit-link"
+                className="novus-credit-link"
               >
                 Made by Novus
               </a>
