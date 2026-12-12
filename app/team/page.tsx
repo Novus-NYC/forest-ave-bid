@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Hero from "@/components/Hero";
-import SectionHeading from "@/components/SectionHeading";
 import { imageManifest } from "@/lib/imageManifest";
 
 export const metadata: Metadata = {
@@ -9,11 +8,6 @@ export const metadata: Metadata = {
   description:
     "Meet the Forest Avenue BID's Board of Directors — business owners, property owners, city officials, and local leaders who guide the district.",
 };
-
-// Source: forestavenuebid.com/team/
-// Roles and affiliations are verbatim from the real site.
-const boardIntro =
-  "Our Board is comprised of individuals with a deep love, involvement, and understanding of the Forest Ave BID community. We have a variety of stakeholders; from business owners, property owners, employees, City officials, and local leaders.";
 
 interface BoardMember {
   name: string;
@@ -28,24 +22,108 @@ interface BoardMember {
 // Source: forestavenuebid.com/team/
 const boardMembers: BoardMember[] = [
   // Officers
-  { name: "Megan Coppola", role: "Chair", affiliation: "Owner of Beans and Leaves Cafe", photoSrc: "/photos/legacy/megan-coppola.webp", isOfficer: true },
-  { name: "Kim Beckett", role: "Vice Chair", affiliation: "Owner of Burrito Bar", photoSrc: "/photos/legacy/kim-beckett.webp", isOfficer: true },
-  { name: "Gary LiGreci", role: "Treasurer", affiliation: "Owner of LiGreci's Staaten", photoSrc: "/photos/legacy/gary-ligreci.jpg", isOfficer: true },
-  { name: "Laura Volsario", role: "Secretary", affiliation: "Owner of Gateway Arms Realty", photoSrc: "/photos/legacy/laura-volsario.jpg", isOfficer: true },
+  {
+    name: "Megan Coppola",
+    role: "Chair",
+    affiliation: "Owner of Beans and Leaves Cafe",
+    photoSrc: "/photos/legacy/megan-coppola.webp",
+    isOfficer: true,
+  },
+  {
+    name: "Kim Beckett",
+    role: "Vice Chair",
+    affiliation: "Owner of Burrito Bar",
+    photoSrc: "/photos/legacy/kim-beckett.webp",
+    isOfficer: true,
+  },
+  {
+    name: "Gary LiGreci",
+    role: "Treasurer",
+    affiliation: "Owner of LiGreci's Staaten",
+    photoSrc: "/photos/legacy/gary-ligreci.jpg",
+    isOfficer: true,
+  },
+  {
+    name: "Laura Volsario",
+    role: "Secretary",
+    affiliation: "Owner of Gateway Arms Realty",
+    photoSrc: "/photos/legacy/laura-volsario.jpg",
+    isOfficer: true,
+  },
   // Directors
-  { name: "Donald Bentson", role: "Board Member", affiliation: "Owner of Bentson & Company", photoSrc: "/photos/legacy/donald-bentson.jpg" },
-  { name: "Jean Daggan", role: "Board Member", affiliation: "Property Owner", photoSrc: "/photos/legacy/jean-daggan.png" },
-  { name: "Rachel Fundaro", role: "Board Member", affiliation: "Paralegal at Thompson Law, PLLC", photoSrc: "/photos/legacy/thomson-law.png" },
-  { name: "Andrea S. Morse, Esq.", role: "Board Member", affiliation: "Owner of Law Office of Andrea Morse", photoSrc: "/photos/legacy/andrea-morse.jpg" },
-  { name: "Eddie Donovan", role: "Board Member", affiliation: "Owner of Duffy's", photoSrc: "/photos/legacy/duffys.png" },
-  { name: "Christina Saez", role: "Board Member", affiliation: "Manager of Panini Grill", photoSrc: "/photos/legacy/panini-grill.png" },
+  {
+    name: "Donald Bentson",
+    role: "Board Member",
+    affiliation: "Owner of Bentson & Company",
+    photoSrc: "/photos/legacy/donald-bentson.jpg",
+  },
+  {
+    name: "Jean Daggan",
+    role: "Board Member",
+    affiliation: "Property Owner",
+    photoSrc: "/photos/legacy/jean-daggan.png",
+  },
+  {
+    name: "Rachel Fundaro",
+    role: "Board Member",
+    affiliation: "Paralegal at Thompson Law, PLLC",
+    photoSrc: "/photos/legacy/thomson-law.png",
+  },
+  {
+    name: "Andrea S. Morse, Esq.",
+    role: "Board Member",
+    affiliation: "Owner of Law Office of Andrea Morse",
+    photoSrc: "/photos/legacy/andrea-morse.jpg",
+  },
+  {
+    name: "Eddie Donovan",
+    role: "Board Member",
+    affiliation: "Owner of Duffy's",
+    photoSrc: "/photos/legacy/duffys.png",
+  },
+  {
+    name: "Christina Saez",
+    role: "Board Member",
+    affiliation: "Manager of Panini Grill",
+    photoSrc: "/photos/legacy/panini-grill.png",
+  },
   // Emeritus
-  { name: "Vincent D'Antuono", role: "Board Member Emeritus", affiliation: "Owner of Pastosa Ravioli & Cheese Inc.", photoSrc: "/photos/legacy/pastosa.jpg", isEmeritus: true },
+  {
+    name: "Vincent D'Antuono",
+    role: "Board Member Emeritus",
+    affiliation: "Owner of Pastosa Ravioli & Cheese Inc.",
+    photoSrc: "/photos/legacy/pastosa.jpg",
+    isEmeritus: true,
+  },
   // Public officials
-  { name: "Vito Fossella", role: "Borough President", affiliation: "Borough President of Staten Island", photoSrc: "/logos/gov/staten-island-borough-president.svg", isPublicOfficial: true },
-  { name: "Kamilliah Hanks", role: "Councilwoman", affiliation: "Councilwoman", photoSrc: "/logos/gov/nyc-council.svg", isPublicOfficial: true },
-  { name: "Brad Lander", role: "Comptroller", affiliation: "NYC Comptroller", photoSrc: "/logos/gov/nyc-comptroller.svg", isPublicOfficial: true },
-  { name: "Eric Adams", role: "NYC Mayor", affiliation: "NYC Mayor", photoSrc: "/logos/gov/nyc-mayor.svg", isPublicOfficial: true },
+  {
+    name: "Vito Fossella",
+    role: "Borough President",
+    affiliation: "Borough President of Staten Island",
+    photoSrc: "/logos/gov/staten-island-borough-president.svg",
+    isPublicOfficial: true,
+  },
+  {
+    name: "Kamilliah Hanks",
+    role: "Councilwoman",
+    affiliation: "Councilwoman",
+    photoSrc: "/logos/gov/nyc-council.svg",
+    isPublicOfficial: true,
+  },
+  {
+    name: "Brad Lander",
+    role: "Comptroller",
+    affiliation: "NYC Comptroller",
+    photoSrc: "/logos/gov/nyc-comptroller.svg",
+    isPublicOfficial: true,
+  },
+  {
+    name: "Eric Adams",
+    role: "NYC Mayor",
+    affiliation: "NYC Mayor",
+    photoSrc: "/logos/gov/nyc-mayor.svg",
+    isPublicOfficial: true,
+  },
 ];
 
 // Source: forestavenuebid.com/team/
@@ -53,226 +131,51 @@ const staffMembers = [
   { name: "Nina Flores", title: "Executive Director", photoSrc: "/photos/legacy/nina-flores.jpg" },
 ];
 
-function initials(name: string) {
-  return name
-    .replace(/,.*/, "") // strip suffix like ", Esq."
-    .split(" ")
-    .filter(Boolean)
-    .map((n) => n[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-}
-
-const roleBadge: Record<string, string> = {
-  Chair: "bg-[var(--brand-primary)] text-white",
-  "Vice Chair": "bg-[var(--brand-primary)]/80 text-white",
-  Treasurer: "bg-[var(--brand-secondary)]/20 text-[var(--brand-primary)]",
-  Secretary: "bg-[var(--brand-secondary)]/20 text-[var(--brand-primary)]",
-  "Board Member": "bg-[var(--bg)] text-[var(--muted)]",
-  "Board Member Emeritus": "bg-[var(--bg)] text-[var(--muted)] italic",
-};
-
-/** Rectangular tile with 4:3 image area above name/role. */
-function MemberTile({
-  name,
-  role,
-  affiliation,
-  isEmeritus = false,
-  photoSrc,
-}: {
-  name: string;
-  role: string;
-  affiliation: string;
-  isEmeritus?: boolean;
-  photoSrc?: string;
-}) {
-  return (
-    <div
-      className={`rounded-2xl border border-[var(--border)] overflow-hidden bg-white flex flex-col${
-        isEmeritus ? " opacity-80" : ""
-      }`}
-    >
-      {/* 4:3 image area */}
-      <div
-        className="aspect-[4/3] relative bg-[var(--wood-50)] flex items-center justify-center overflow-hidden flex-shrink-0"
-        aria-hidden="true"
-      >
-        {photoSrc ? (
-          <Image
-            src={photoSrc}
-            alt={`${name} portrait`}
-            width={640}
-            height={480}
-            className="absolute inset-0 z-10 h-full w-full object-cover"
-          />
-        ) : (
-          <>
-            {/* Large initials — visible when no photo is present */}
-            <span className="relative z-10 font-headline font-black text-6xl text-[var(--brand-primary)]/15 select-none">
-              {initials(name)}
-            </span>
-            <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_top_left,rgba(116,168,74,0.18),transparent_45%),linear-gradient(135deg,var(--wood-50),white)]" />
-          </>
-        )}
-      </div>
-
-      {/* Info */}
-      <div className="p-4 flex flex-col gap-1">
-        <span
-          className={`self-start text-xs font-semibold px-2.5 py-0.5 rounded-full border border-transparent ${
-            roleBadge[role] ?? roleBadge["Board Member"]
-          }`}
-        >
-          {role}
-        </span>
-        <h3 className="font-headline font-bold text-base text-[var(--brand-primary)] leading-tight mt-1">
-          {name}
-        </h3>
-        <p className="text-xs text-[var(--muted)]">{affiliation}</p>
-        {isEmeritus && (
-          <span className="text-xs text-[var(--muted)] italic">Board Member Emeritus</span>
-        )}
-      </div>
-    </div>
-  );
-}
+const groups = [
+  {
+    title: "District staff",
+    members: staffMembers.map((s) => ({
+      name: s.name,
+      role: s.title,
+      affiliation: "",
+      photoSrc: s.photoSrc,
+    })),
+  },
+  { title: "Executive committee", members: boardMembers.filter((m) => m.isOfficer) },
+  { title: "Board members", members: boardMembers.filter((m) => !m.isOfficer && !m.isPublicOfficial) },
+  { title: "City & borough offices", members: boardMembers.filter((m) => m.isPublicOfficial) },
+];
 
 export default function TeamPage() {
-  const officers = boardMembers.filter((m) => m.isOfficer);
-  const directors = boardMembers.filter((m) => !m.isOfficer && !m.isPublicOfficial && !m.isEmeritus);
-  const emeritus = boardMembers.filter((m) => m.isEmeritus);
-  const publicOfficials = boardMembers.filter((m) => m.isPublicOfficial);
-
   return (
     <>
       <Hero
-        eyebrow="Leadership"
-        title="Our Team"
-        subtitle={boardIntro}
-        backgroundImageUrl={imageManifest.headerMurals.team}
-        overlayStrength={0.16}
-        pattern={false}
+        eyebrow="District leadership"
+        title="Our team"
+        subtitle="Meet the staff, merchants, property owners, and community representatives behind the Forest Avenue BID."
+        backgroundImageUrl={imageManifest.headerMurals.about}
       />
-
-      {/* Staff */}
-      <section className="pt-16 pb-8 bg-white section-reveal" aria-labelledby="staff-heading">
-        <div className="container-wide">
-          <SectionHeading eyebrow="Staff" title="BID Staff" />
-          {/* Source: forestavenuebid.com/team/ */}
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {staffMembers.map((s) => (
-              <div
-                key={s.name}
-                className="rounded-2xl border border-[var(--border)] overflow-hidden bg-white flex flex-col"
-              >
-                {/* 4:3 image area */}
-                <div
-                  className="aspect-[4/3] relative bg-[var(--wood-50)] flex items-center justify-center overflow-hidden flex-shrink-0"
-                  aria-hidden="true"
-                >
-                  {s.photoSrc ? (
-                    <Image
-                      src={s.photoSrc}
-                      alt={`${s.name} portrait`}
-                      width={640}
-                      height={480}
-                      className="absolute inset-0 z-10 h-full w-full object-cover"
-                    />
-                  ) : (
-                    <>
-                      <span className="relative z-10 font-headline font-black text-6xl text-[var(--brand-primary)]/15 select-none">
-                        {initials(s.name)}
-                      </span>
-                      <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_top_left,rgba(116,168,74,0.18),transparent_45%),linear-gradient(135deg,var(--wood-50),white)]" />
-                    </>
-                  )}
-                </div>
-                <div className="p-4">
-                  <p className="font-headline font-bold text-base text-[var(--brand-primary)]">
-                    {s.name}
-                  </p>
-                  <p className="text-xs text-[var(--muted)] mt-0.5">{s.title}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Officers */}
-      <section className="py-12 bg-white" aria-labelledby="officers-heading">
-        <div className="container-wide">
-          <SectionHeading
-            eyebrow="Officers"
-            title="Board of Directors — Executive Committee"
-          />
-          {/* Source: forestavenuebid.com/team/ */}
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {officers.map((m) => (
-              <MemberTile
-                key={m.name}
-                name={m.name}
-                role={m.role}
-                affiliation={m.affiliation}
-                photoSrc={m.photoSrc}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Directors */}
-      <section className="py-12 bg-[var(--bg)]" aria-labelledby="directors-heading">
-        <div className="container-wide">
-          <SectionHeading eyebrow="Directors" title="Board Members" />
-          {/* Source: forestavenuebid.com/team/ */}
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {directors.map((m) => (
-              <MemberTile
-                key={m.name}
-                name={m.name}
-                role={m.role}
-                affiliation={m.affiliation}
-                photoSrc={m.photoSrc}
-              />
-            ))}
-            {emeritus.map((m) => (
-              <MemberTile
-                key={m.name}
-                name={m.name}
-                role={m.role}
-                affiliation={m.affiliation}
-                photoSrc={m.photoSrc}
-                isEmeritus
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Public officials */}
-      <section className="py-12 bg-white" aria-labelledby="officials-heading">
-        <div className="container-wide">
-          <SectionHeading
-            eyebrow="Government"
-            title="City & Borough Officials"
-            description="The BID works in partnership with elected officials and government offices who serve the Forest Avenue corridor and Staten Island's North Shore."
-          />
-          {/* Source: forestavenuebid.com/team/ */}
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {publicOfficials.map((m) => (
-              <MemberTile
-                key={m.name}
-                name={m.name}
-                role={m.role}
-                affiliation={m.affiliation}
-                photoSrc={m.photoSrc}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+      <div className="frame people-directory">
+        {groups.map((group) => (
+          <section key={group.title} className="people-group">
+            <h2>{group.title}</h2>
+            <div className="people-grid">
+              {group.members.map((member) => (
+                <article key={member.name} className="person">
+                  {member.photoSrc && <Image src={member.photoSrc} alt="" width={90} height={90} />}
+                  <div>
+                    <p className="micro">{member.role}</p>
+                    <h3>{member.name}</h3>
+                    {member.affiliation && member.affiliation !== member.role && (
+                      <p>{member.affiliation}</p>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
     </>
   );
 }
