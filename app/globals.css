@@ -264,8 +264,8 @@ body:not(:has(.home-hero, .page-intro, .map-heading)) .masthead .nav-map {
   opacity: 0;
   transform: scale(1.035);
   transition:
-    opacity 0.75s ease,
-    transform 1.15s ease;
+    opacity 1.25s ease-in-out,
+    transform 1.25s ease-in-out;
 }
 .avenue-scenes img[aria-hidden="false"] {
   opacity: 1;

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AvenueLight from "./AvenueLight";
 
 const scenes = [
@@ -31,6 +31,32 @@ const scenes = [
 
 export default function AvenueGallery() {
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(true);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotion = () => setReducedMotion(preference.matches);
+    const updateVisibility = () => setVisible(!document.hidden);
+    updateMotion();
+    updateVisibility();
+    preference.addEventListener("change", updateMotion);
+    document.addEventListener("visibilitychange", updateVisibility);
+    return () => {
+      preference.removeEventListener("change", updateMotion);
+      document.removeEventListener("visibilitychange", updateVisibility);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (paused || reducedMotion || !visible) return;
+    const timer = window.setTimeout(() => {
+      setIndex((current) => (current + 1) % scenes.length);
+    }, 6000);
+    return () => window.clearTimeout(timer);
+  }, [index, paused, reducedMotion, visible]);
+
   const scene = scenes[index];
   function move(step: number) {
     setIndex((current) => (current + step + scenes.length) % scenes.length);
@@ -67,12 +93,17 @@ export default function AvenueGallery() {
         </div>
       </div>
       <div className="frame photo-controls">
-        <p aria-live="polite" aria-atomic="true">
+        <p aria-live={paused || reducedMotion ? "polite" : "off"} aria-atomic="true">
           <strong>{scene.title}</strong>
           <span>{scene.address}</span>
         </p>
         <div className="gallery-paging">
-          <button onClick={() => move(-1)} aria-label="Previous photograph">
+          {!reducedMotion && (
+            <button onClick={() => setPaused((current) => !current)} aria-label={paused ? "Play slideshow" : "Pause slideshow"}>
+              {paused ? "▶" : "Ⅱ"}
+            </button>
+          )}
+          <button onClick={() => { setPaused(true); move(-1); }} aria-label="Previous photograph">
             ‹
           </button>
           <div className="photo-progress" aria-hidden="true">
@@ -80,7 +111,7 @@ export default function AvenueGallery() {
               <i key={item.title} className={i === index ? "current" : ""} />
             ))}
           </div>
-          <button onClick={() => move(1)} aria-label="Next photograph">
+          <button onClick={() => { setPaused(true); move(1); }} aria-label="Next photograph">
             ›
           </button>
         </div>
