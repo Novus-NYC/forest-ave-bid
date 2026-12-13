@@ -1396,3 +1396,9 @@ body:not(:has(.home-hero, .page-intro, .map-heading)) .masthead .nav-map {
     transform: translateY(0);
   }
 }
+
+@media (max-width: 760px) {
+  .avenue-light {
+    display: none;
+  }
+}
