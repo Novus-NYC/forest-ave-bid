@@ -1,17 +1,8 @@
 import type { Metadata } from "next";
-import { Roboto } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ScrollReveal from "@/components/ScrollReveal";
 import { Analytics } from "@vercel/analytics/next";
-
-const roboto = Roboto({
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "900"],
-  variable: "--font-body",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://forestavenuebid.com"),
@@ -38,10 +29,10 @@ export const metadata: Metadata = {
       "Supporting local businesses and building community along Staten Island's Forest Avenue corridor.",
     images: [
       {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Forest Avenue BID – Staten Island, NY",
+        url: "/photos/legacy/gifted.jpg",
+        width: 1024,
+        height: 768,
+        alt: "Gifted storefront on Forest Avenue, Staten Island",
       },
     ],
   },
@@ -50,7 +41,7 @@ export const metadata: Metadata = {
     title: "Forest Avenue BID | Staten Island, NY",
     description:
       "Supporting local businesses and building community along Staten Island's Forest Avenue corridor.",
-    images: ["/og-image.jpg"],
+    images: ["/photos/legacy/gifted.jpg"],
   },
   icons: {
     icon: [{ url: "/icon.jpg", type: "image/jpeg" }],
@@ -64,11 +55,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={roboto.variable}>
+    <html lang="en">
       <body>
         <a href="#main-content" className="skip-link">
           Skip to main content
@@ -76,7 +65,6 @@ export default function RootLayout({
         <Navbar />
         <main id="main-content">{children}</main>
         <Footer />
-        <ScrollReveal />
         <Analytics />
       </body>
     </html>

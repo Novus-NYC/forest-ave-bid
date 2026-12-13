@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import SectionHeading from "@/components/SectionHeading";
 import AccessibleAccordion from "@/components/AccessibleAccordion";
-import CTAButton from "@/components/CTAButton";
+import Image from "next/image";
+import Link from "next/link";
 import { imageManifest } from "@/lib/imageManifest";
 
 export const metadata: Metadata = {
@@ -49,149 +50,55 @@ export default function AboutPage() {
   return (
     <>
       <Hero
-        eyebrow="About us"
+        eyebrow="District association"
         title="About the BID"
-        subtitle="The Forest Avenue Business Improvement District — serving the corridor from Hart Blvd to Broadway, Staten Island."
+        subtitle="A shared investment in the businesses and public spaces between Hart Boulevard and Broadway."
         backgroundImageUrl={imageManifest.headerMurals.about}
-        overlayStrength={0.16}
-        pattern={false}
       />
-
-      {/* Mission — Source: forestavenuebid.com/about/ */}
-      <section className="section-padding bg-white" aria-labelledby="mission-heading">
-        <div className="container-wide">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-start">
-            <div>
-              <SectionHeading
-                eyebrow="Our mission"
-                title="Our Mission"
-              />
-              {/* Source: forestavenuebid.com/about/ — verbatim */}
-              <div className="mt-6 space-y-4 text-[var(--muted)] leading-relaxed">
-                <p>
-                  Our mission is to cultivate strong bonds between local businesses
-                  and the community we serve. Through mutual support, we strive to
-                  foster a thriving local economy by encouraging community members
-                  to patronize our businesses and utilize the goods and services
-                  they offer. We firmly believe that the prosperity of our
-                  commercial district relies on the unwavering support of our
-                  community.
-                </p>
-                {/* Source: forestavenuebid.com/about/ */}
-                <p className="text-sm">
-                  The Forest Avenue District Management Association is a NYS
-                  registered{" "}
-                  <strong className="text-[var(--text)]">501(c)(3) not for profit organization</strong>.
-                </p>
-              </div>
-              <div className="mt-8 flex gap-4 flex-wrap">
-                <CTAButton href="/services">Our services</CTAButton>
-                <CTAButton href="/contact" variant="outline">Get in touch</CTAButton>
-              </div>
-
-              {/* Mission image placeholder */}
-              <div
-                className="mt-8 aspect-[16/9] rounded-2xl overflow-hidden bg-[var(--wood-50)] relative"
-                aria-hidden="true"
-              >
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    backgroundImage: `url("${imageManifest.aboutMissionImage}")`,
-                    backgroundSize: "cover",
-                    backgroundPosition: "center",
-                  }}
-                />
-              </div>
-            </div>
-
-            {/* Operations — Source: forestavenuebid.com/about/ */}
-            <div>
-              <SectionHeading eyebrow="Our operations" title="How we operate" />
-              {/* Source: forestavenuebid.com/about/ — verbatim */}
-              <p className="mt-4 text-[var(--muted)] leading-relaxed text-sm">
-                The Forest Ave merchants and property owners, from Hart Blvd to
-                Broadway, choose to be part of a collaborative effort to provide
-                services and sponsor special events. This is what unites them as a
-                Business Improvement District. All services provided by the BID
-                are the result of investment by the merchants and property owners
-                within the BID.
-              </p>
-              {/* Source: forestavenuebid.com/about/ — "Some of these services include" list */}
-              <ul className="mt-5 space-y-2.5" role="list">
-                {[
-                  "Sidewalk and Gutter Litter Removal Service",
-                  "Graffiti Removal",
-                  "New Trash Receptacles",
-                  "Advertising and Banners",
-                  "Holiday Lights",
-                  "Special Events",
-                  "Community Development",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <svg
-                      className="w-5 h-5 text-[var(--brand-secondary)] flex-shrink-0 mt-0.5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                    <span className="text-sm text-[var(--muted)]">{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {/* Operations image placeholder */}
-              <div
-                className="mt-8 aspect-[16/9] rounded-2xl overflow-hidden bg-[var(--wood-50)] relative"
-                aria-hidden="true"
-              >
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    backgroundImage: `url("${imageManifest.aboutOperateImage}")`,
-                    backgroundSize: "cover",
-                    backgroundPosition: "center",
-                  }}
-                />
-              </div>
-            </div>
-          </div>
+      <section className="frame home-section district-story">
+        <div className="story-photo">
+          <Image
+            src="/photos/legacy/forest-ave-planter-volunteers.jpg"
+            alt="Neighbors and volunteers gathered around a Forest Avenue planter"
+            fill
+            sizes="(max-width: 760px) 100vw, 48vw"
+          />
+        </div>
+        <div>
+          <p className="kicker">Our mission</p>
+          <h2>
+            A district built <em>together.</em>
+          </h2>
+          <p className="section-note">
+            Forest Avenue merchants and property owners pool their resources to care for the corridor and
+            connect local businesses with the neighbors they serve.
+          </p>
+          <p className="section-note">
+            The Forest Avenue District Management Association is a New York State registered 501(c)(3)
+            nonprofit, governed by a volunteer board and a professional executive director.
+          </p>
+          <Link className="underlink" href="/team">
+            Meet the team
+          </Link>
         </div>
       </section>
-
-      {/* What is a BID FAQ — Source: forestavenuebid.com/about/ */}
-      <section className="section-padding bg-[var(--bg)]" aria-labelledby="faq-heading">
-        <div className="container-narrow">
-          <SectionHeading
-            eyebrow="BID 101"
-            title="What is a BID?"
-          />
-          <div className="mt-10">
-            <AccessibleAccordion items={bidFaqs} id="bid-faq" />
+      <section className="calendar-section">
+        <div className="frame calendar-grid">
+          <div>
+            <SectionHeading eyebrow="District guide" title="How the BID works" />
+            <Link className="underlink inline-block mt-6" href="/services">
+              Explore our services
+            </Link>
           </div>
+          <AccessibleAccordion id="bid-faq" items={bidFaqs} />
         </div>
       </section>
-
-      {/* CTA — Source: forestavenuebid.com/about/ — "Interested?" section */}
-      <section className="section-padding bg-white" aria-labelledby="cta-heading">
-        <div className="container-wide max-w-2xl text-center mx-auto">
-          <SectionHeading
-            eyebrow="Interested?"
-            title="Want to get involved?"
-            description="Are you a business owner or property owner between Hart Blvd and Broadway and want to get involved in the Forest Ave BID?"
-            center
-          />
-          <div className="mt-8">
-            <CTAButton href="/contact">Get in touch</CTAButton>
-          </div>
+      <section className="listing-callout">
+        <div className="frame">
+          <h2>Own a business on Forest Avenue?</h2>
+          <Link className="pill solid" href="/contact">
+            Get involved
+          </Link>
         </div>
       </section>
     </>
