@@ -1004,6 +1004,14 @@ body:not(:has(.home-hero, .page-intro, .map-heading)) .masthead .nav-map {
 .program-photo {
   position: relative;
   aspect-ratio: 1.72;
+  margin: clamp(0.65rem, 1.1vw, 1rem);
+}
+.program-photo::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * clamp(0.65rem, 1.1vw, 1rem));
+  border: 1px solid rgba(25, 63, 50, 0.28);
+  pointer-events: none;
 }
 .program-photo img {
   object-fit: cover;
