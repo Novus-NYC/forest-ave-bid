@@ -730,11 +730,12 @@ body:not(:has(.home-hero, .page-intro, .map-heading)) .masthead .nav-map {
   padding-block: 3.8rem;
 }
 .footer-name {
-  font: 610 clamp(2rem, 3.4vw, 3.7rem)/1.05 var(--font-body);
-  letter-spacing: -0.04em;
+  display: inline-block;
 }
-.footer-name em {
-  font-style: normal;
+.footer-name img {
+  width: 11.25rem;
+  height: auto;
+  filter: url(#white-ink);
 }
 .footer-grid h2 {
   margin-bottom: 1.15rem;

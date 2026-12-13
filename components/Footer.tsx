@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import { imageManifest } from "@/lib/imageManifest";
 import { socialLinks } from "@/lib/socialLinks";
 
 export default function Footer() {
@@ -7,8 +9,8 @@ export default function Footer() {
       <div className="frame">
         <div className="footer-grid">
           <div>
-            <Link href="/" className="footer-name">
-              Forest <em>Avenue</em>
+            <Link href="/" className="footer-name" aria-label="Forest Avenue BID home">
+              <Image src={imageManifest.siteLogo} alt="" width={180} height={88} />
             </Link>
             <p>
               Business Improvement District
